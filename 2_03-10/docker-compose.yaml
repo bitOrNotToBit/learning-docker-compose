@@ -1,0 +1,9 @@
+services:
+ frontend:
+  image: mezhouri/exe_2_frontend
+  ports: 
+   - 5001:5001
+ backend:
+  image: mezhouri/exe_2_backend
+  ports:
+   - 8080:8080
