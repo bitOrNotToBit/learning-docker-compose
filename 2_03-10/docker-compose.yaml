@@ -5,5 +5,10 @@ services:
    - 5001:5001
  backend:
   image: mezhouri/exe_2_backend
+  environment:
+   REDIS_HOST: redis
   ports:
    - 8080:8080
+ redis:
+  image: redis
+  restart: always
