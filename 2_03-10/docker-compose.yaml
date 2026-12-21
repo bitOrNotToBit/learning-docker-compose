@@ -27,10 +27,10 @@ services:
   container_name: example-db-postgres
   image: postgres:latest
   volumes:
-   - example_postgres:/var/lib/postgresql
+   - ./database:/var/lib/postgresql
   restart: unless-stopped
   environment:
    POSTGRES_PASSWORD: postgres
 
-volumes:
- example_postgres: 
+#volumes:
+# example_postgres: 
