@@ -1,14 +1,36 @@
 services:
+
  frontend:
   image: mezhouri/exe_2_frontend
   ports: 
    - 5001:5001
+
  backend:
   image: mezhouri/exe_2_backend
   environment:
    REDIS_HOST: redis
+   POSTGRES_USER: postgres
+   POSTGRES_HOST: db
+   POSTGRES_PASSWORD: postgres
+   POSTGRES_DATABASE: postgres
+  depends_on:
+   - redis 
+   - db 
   ports:
    - 8080:8080
+
  redis:
   image: redis
   restart: always
+
+ db:
+  container_name: example-db-postgres
+  image: postgres:latest
+  volumes:
+   - example_postgres:/var/lib/postgresql
+  restart: unless-stopped
+  environment:
+   POSTGRES_PASSWORD: postgres
+
+volumes:
+ example_postgres: 
