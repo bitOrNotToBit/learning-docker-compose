@@ -4,6 +4,8 @@ services:
   image: mezhouri/exe_2_frontend
   ports: 
    - 5001:5001
+  environment: 
+    - REACT_APP_BACKEND_URL=http://localhost:8000
 
  backend:
   image: mezhouri/exe_2_backend
@@ -13,6 +15,7 @@ services:
    POSTGRES_HOST: db
    POSTGRES_PASSWORD: postgres
    POSTGRES_DATABASE: postgres
+   REQUEST_ORIGIN: http://localhost:8000
   depends_on:
    - redis 
    - db 
@@ -34,6 +37,7 @@ services:
 
  nginx:
   image: nginx:latest
+  restart: unless-stopped
   ports:
    - 8000:80
   volumes:
