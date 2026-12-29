@@ -6,7 +6,7 @@ RUN apt-get install -y nodejs
 WORKDIR /frontend
 COPY frontend ./
 RUN npm install
-ENV REACT_APP_BACKEND_URL=http://localhost:8080
+ENV REACT_APP_BACKEND_URL=http://localhost:8000/api
 RUN npm run build
 RUN npm install -g serve
 EXPOSE 5001
